@@ -1,0 +1,44 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-opentargets-targets"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Open Targets Platform targets subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-opentargets-targets"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "opentargets.target/list",
+  "opentargets.target/get",
+  "opentargets.target/schema",
+  "health/check",
+]
+subject_kinds = ["opentargets.target"]
+
+[[env]]
+key = "OPEN_TARGETS_QUERY"
+description = "Optional Open Targets search query. Defaults to BRCA1."
+required = false
+
+[[env]]
+key = "OPEN_TARGETS_API_URL"
+description = "Optional Open Targets GraphQL API URL. Defaults to https://api.platform.opentargets.org/api/v4/graphql."
+required = false
+
+[[env]]
+key = "OPEN_TARGETS_LOCAL_QUERY"
+description = "Optional local text query applied to target records after fetch."
+required = false
+
+[[env]]
+key = "OPEN_TARGETS_LIMIT"
+description = "Optional maximum target count from 1 to 50. Defaults to 10."
+required = false

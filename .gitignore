@@ -1,0 +1,7 @@
+node_modules
+dist
+.animus
+coverage
+*.log
+.npmrc
+.DS_Store
